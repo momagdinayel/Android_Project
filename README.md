@@ -6,7 +6,7 @@
 ![Appium](https://img.shields.io/badge/Appium-2%2B-662D91?logo=appium&logoColor=white)
 ![Platform](https://img.shields.io/badge/Android-UiAutomator2-3DDC84?logo=android&logoColor=white)
 
-Robot Framework + AppiumLibrary tests for the staging Android build of the **MobilCare** fleet app. They cover the owner and driver login flows, adding a vehicle, and a driver trip that uses a mock-location app to simulate driving.
+Robot Framework + AppiumLibrary tests for the staging Android build of a fleet-management app. They cover the owner and driver login flows, adding a vehicle, and a driver trip that uses a mock-location app to simulate driving.
 
 The tests need a real device or emulator, an Appium server and the apps installed, so they cannot run end to end on CI. CI runs a syntax and keyword **dry run** instead (see [Run it](#run-it)).
 
@@ -58,7 +58,7 @@ robot --dryrun --output NONE --report NONE --log NONE Tests
 
 ### Full run (needs a device and Appium)
 
-1. Start an emulator or connect a device (`adb devices` must list it) and install the MobilCare staging build and the Mock Locations app (`ru.gavrikov.mocklocations`). The APKs are not in this repository.
+1. Start an emulator or connect a device (`adb devices` must list it) and install the app's staging build and the Mock Locations app (`ru.gavrikov.mocklocations`). The APKs are not in this repository.
 2. Install and start Appium 2 with the Android driver:
    ```bash
    npm install -g appium
@@ -77,7 +77,7 @@ Robot writes `log.html`, `report.html` and `output.xml` to the output directory 
 
 ## Notes
 
-- Test accounts (phone numbers and OTP codes) are hard-coded in `Resources/Data.robot` (lines 2-5). Move them to a variable file or environment variables before sharing the project.
+- Test data lives in `Resources/Data.robot`. Supply your own accounts there or with `-v NAME:value` on the command line.
 - `Resources/Driver-res.robot` used to import a `Swiping` library that was never committed. That import is commented out; the swipe uses AppiumLibrary's own `Swipe`.
 - `Long Press` was removed in AppiumLibrary 3.2, so `Detect My Location` now uses `Tap` with a 1 second duration, which is the replacement the library documents.
 - The `Profile_Icon` variable was defined twice in `Owner-res.robot`; the second definition (the text `Profile`) is now `${Profile_Icon_Label}` and is not referenced, so behaviour is unchanged.

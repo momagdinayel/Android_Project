@@ -29,7 +29,7 @@ ${Message_Vehicle_Exist}                //android.widget.TextView[@resource-id="
 ${Message_Vehicle_Exist_Close_Button}   id=android:id/button3
 
 #*** Profile Configuration ***
-${Profile_Icon}                         Profile
+${Profile_Icon_Label}                   Profile
 ${Upload_OwnerPhoto_Icon}               id=${AppPackage}:id/owner_profile_picture
 ${Edit_OwnerName_Button}                id=${AppPackage}:id/editNameTv
 ${Change_OwnerLanguage_Button}          id=${AppPackage}:id/changeLanguageTV

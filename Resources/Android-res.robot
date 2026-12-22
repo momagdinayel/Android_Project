@@ -43,10 +43,22 @@ ${Continue_Button}  id=${AppPackage}:id/continue_button
 *** Keywords ***
 Open The MobilCare Application
     [Arguments]     ${Appium_Port}=${Appium_Port_Device1}      ${deviceName}=${SAMSUNG_A22}
-    Open Application    http://localhost:${Appium_Port}/wd/hub    platformName=android   deviceName=${deviceName}    appPackage=com.dsquares.mobilcare.staging    appActivity=com.dsquares.mobilcare.launch.LaunchActivity   automationName=Uiautomator2   noReset=true
+    Open Application    http://localhost:${Appium_Port}
+    ...    platformName=android
+    ...    appium:deviceName=${deviceName}
+    ...    appium:appPackage=com.dsquares.mobilcare.staging
+    ...    appium:appActivity=com.dsquares.mobilcare.launch.LaunchActivity
+    ...    appium:automationName=UiAutomator2
+    ...    appium:noReset=true
 
 Open The Mock Location Application
-    open Application    http://localhost:${Appium_Port_Device1}/wd/hub     platformName=android    deviceName=${deviceOne}     appPackage=ru.gavrikov.mocklocations        appActivity=ru.gavrikov.mocklocations.MainActivity       automationName=Uiautomator2     noReset=true
+    Open Application    http://localhost:${Appium_Port_Device1}
+    ...    platformName=android
+    ...    appium:deviceName=${deviceOne}
+    ...    appium:appPackage=ru.gavrikov.mocklocations
+    ...    appium:appActivity=ru.gavrikov.mocklocations.MainActivity
+    ...    appium:automationName=UiAutomator2
+    ...    appium:noReset=true
 
 Open MobilCare Device
 #    Open The MobilCare Application      ${Appium_Port_Device1}      ${deviceOne}

@@ -2,7 +2,9 @@
 Library     AppiumLibrary
 Library     BuiltIn
 #Library     SeleniumLibrary
-Library     Swiping
+# 'Swiping' was a local helper library that was never committed; the swipe
+# below uses AppiumLibrary's own Swipe keyword.
+#Library     Swiping
 Library     Process
 Resource    Data.robot
 Resource    Android-res.robot
@@ -48,7 +50,7 @@ ${Driver_Avatar_Icon}      id=${AppPackage}:id/driverAvatar
 #*** End Shift ***
 ${End_Shift_Button}         id=${AppPackage}:id/trip_endShift
 ${Retry_Button}             id=${AppPackage}:id/send
-${Distance_plate}=  Get Text      id=${AppPackage}:id/tripResult_driver_mileage
+${Distance_Plate_Label}    id=${AppPackage}:id/tripResult_driver_mileage
 ${OK_Button}            id=${AppPackage}:id/tripResult_ok
 ${Like_Button}          id=${AppPackage}:id/tripFeedback_approved
 ${FeedBack_OK_Button}   id=${AppPackage}:id/tripFeedback_ok
@@ -91,10 +93,10 @@ Open The Mock Location
 
 Detect My Location
     wait until page contains element    ${My_Location_Button}       20
-    long press                          ${My_Location_Button}
+    Tap                                 ${My_Location_Button}       duration=1s
     click element                       ${My_Location_Button}
     Set the start location
-    long press                          ${start_location}
+    Tap                                 ${start_location}       duration=1s
 
 Select Destination and Speed and Go
     [Arguments]  ${Destination}     ${Speed}
@@ -123,7 +125,7 @@ swipe screen
     ${x2}=    Set Variable    300
     ${y2}=    Set Variable    440
     ${duration}=    Set Variable    500
-    Swipe    ${x1}  ${y1}    ${x2}  ${y2}    duration=${duration}
+    Swipe    start_x=${x1}    start_y=${y1}    end_x=${x2}    end_y=${y2}    duration=${duration}ms
 
 Driver Starts the Trip
     wait until page contains element        ${start_shift_button}       5
@@ -150,9 +152,10 @@ Driver Ends the Trip
     Click Element                           ${Retry_Button}
     Sleep    7s
     Click Element                           ${Retry_Button}
+    ${Distance_plate}=    Get Text          ${Distance_Plate_Label}
     Should Contain                          ${Distance_plate}       10
     Click Element                           ${OK_Button}
     Click Element                           ${Like_Button}
     Click Element                           ${FeedBack_OK_Button}
     Sleep    15s
-    Element Should Be Visible               ${start_shift_button}
+    Expect Element                          ${start_shift_button}       visible

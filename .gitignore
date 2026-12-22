@@ -1,0 +1,39 @@
+# Robot Framework output (generated on every run)
+log.html
+report.html
+output.xml
+log/
+Output/
+results/
+selenium-screenshot-*.png
+appium-screenshot-*.png
+geckodriver-*.log
+*.log
+
+# Mobile app binaries: never commit these, keep them locally
+*.apk
+*.aab
+*.ipa
+apps/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# IDEs
+.idea/
+*.iml
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build output
+target/
+bin/
+build/
+out/
